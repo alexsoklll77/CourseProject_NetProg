@@ -14,7 +14,30 @@ def test_real_catalog(db):
     db.commit()
     assert import_products(db,items)=={'inserted':0,'updated':0,'skipped':30}
     assert len(db.scalars(select(Item)).all())==30
-    assert all(x.price_uah is None for x in items)
+    assert all(
+        x.price_uah is not None and x.price_uah > 0
+        for x in items
+    )
+
+    assert all(
+        0 < len(x.specifications) <= 6
+        for x in items
+    )
+
+    assert all(
+        len(value) <= 200
+        for x in items
+        for value in x.specifications.values()
+    )
+
+    assert read_products(Path('data/products.json')) == items
+
+    assert all(
+        x.price_uah == x.source_list_price * 42
+        for x in items
+        if x.source_list_price is not None
+        and x.source_sale_price is None
+    )
 
 
 def test_update_preserves_shop_values(db,product):
