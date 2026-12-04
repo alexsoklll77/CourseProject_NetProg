@@ -33,7 +33,7 @@ def test_real_catalog(db):
     assert read_products(Path('data/products.json')) == items
 
     assert all(
-        x.price_uah == x.source_list_price * 42
+        x.price_uah == x.source_list_price * 45
         for x in items
         if x.source_list_price is not None
         and x.source_sale_price is None
