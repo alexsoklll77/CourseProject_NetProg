@@ -47,6 +47,11 @@ jobs:
           cache-dependency-path: requirements*.txt
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
+      - name: Check dependencies
+        run: |
+          python --version
+          python -m pip check
+          python -m pip freeze
       - name: Run unit tests
         run: >-
           pytest --cov --cov-report=term-missing --cov-report=xml:coverage.xml
