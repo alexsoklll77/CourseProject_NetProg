@@ -9,7 +9,7 @@ from decimal import Decimal
 from random import Random
 
 
-USD_RATE = Decimal('42')
+USD_RATE = Decimal('45')
 
 SPEC_KEYS = {
     'switches': {
