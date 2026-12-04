@@ -1,0 +1,12 @@
+.env
+.git
+.venv
+**/__pycache__
+.pytest_cache
+.coverage
+htmlcov
+reports
+.github
+tests
+coverage.xml
+junit.xml
